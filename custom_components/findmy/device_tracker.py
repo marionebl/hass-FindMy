@@ -439,6 +439,13 @@ class FindMyDeviceTracker(  # pyright: ignore [reportUninitializedInstanceVariab
             attrs["local_state"] = (
                 self._local_observation.state if self._local_observation is not None else None
             )
+            # Bytes 6.. of the advertised key: a separated tag broadcasts them in its payload, so a
+            # phone can recognise the tag without its MAC address (iOS hides it).
+            attrs["local_adv_key_tail"] = (
+                self._local_observation.adv_key[6:].hex()
+                if self._local_observation is not None and self._local_observation.adv_key
+                else None
+            )
             attrs["local_battery"] = (
                 self._local_observation.battery_level
                 if self._local_observation is not None

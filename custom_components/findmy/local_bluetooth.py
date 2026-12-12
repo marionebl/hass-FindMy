@@ -62,6 +62,7 @@ class LocalObservation:
     status: int
     key_index: int
     can_align: bool
+    adv_key: bytes = b""
 
 
 def build_candidate_key_lookup(
@@ -163,6 +164,7 @@ def match_local_advertisement(
             status=device.status,
             key_index=candidate.index,
             can_align=candidate.can_align,
+            adv_key=candidate.adv_key,
         )
 
     return None
@@ -200,6 +202,7 @@ def match_dult_advertisement(
             status=service_data[1],
             key_index=candidate.index,
             can_align=candidate.can_align,
+            adv_key=candidate.adv_key,
         )
 
     return None
